@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Management System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-section">
+            <h1>🏥 Pharmacy Management System</h1>
+            <p>Manage your pharmacy efficiently with our comprehensive system</p>
+        </div>
+
+        <div class="auth-container">
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+                <h2>Login</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <p class="switch-form">Don't have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form" style="display:none;">
+                <h2>Register</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regRole">Role</label>
+                        <select id="regRole" name="role" onchange="updateRoleFields()" required>
+                            <option value="">Select Role</option>
+                            <option value="patient">Patient</option>
+                            <option value="doctor">Doctor</option>
+                            <option value="supplier">Supplier</option>
+                        </select>
+                    </div>
+
+                    <!-- Patient Fields -->
+                    <div id="patientFields" class="role-fields" style="display:none;">
+                        <div class="form-group">
+                            <label for="patientFname">First Name</label>
+                            <input type="text" id="patientFname" name="fname">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientLname">Last Name</label>
+                            <input type="text" id="patientLname" name="lname">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientEmail">Email</label>
+                            <input type="email" id="patientEmail" name="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientBdate">Birth Date</label>
+                            <input type="date" id="patientBdate" name="bdate">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientCountry">Country</label>
+                            <input type="text" id="patientCountry" name="country">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientState">State</label>
+                            <input type="text" id="patientState" name="state">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientCity">City</label>
+                            <input type="text" id="patientCity" name="city">
+                        </div>
+                    </div>
+
+                    <!-- Doctor Fields -->
+                    <div id="doctorFields" class="role-fields" style="display:none;">
+                        <div class="form-group">
+                            <label for="doctorName">Full Name</label>
+                            <input type="text" id="doctorName" name="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="doctorSpecialization">Specialization</label>
+                            <input type="text" id="doctorSpecialization" name="specialization">
+                        </div>
+                        <div class="form-group">
+                            <label for="doctorEmail">Email</label>
+                            <input type="email" id="doctorEmail" name="email">
+                        </div>
+                    </div>
+
+                    <!-- Supplier Fields -->
+                    <div id="supplierFields" class="role-fields" style="display:none;">
+                        <div class="form-group">
+                            <label for="supplierName">Supplier Name</label>
+                            <input type="text" id="supplierName" name="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="supplierEmail">Email</label>
+                            <input type="email" id="supplierEmail" name="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="supplierCompany">Company Name</label>
+                            <input type="text" id="supplierCompany" name="company">
+                        </div>
+                        <div class="form-group">
+                            <label for="supplierLocation">Current Location</label>
+                            <input type="text" id="supplierLocation" name="location">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+                <p class="switch-form">Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+            </div>
+        </div>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <script src="/static/js/auth.js"></script>
+</body>
+</html>

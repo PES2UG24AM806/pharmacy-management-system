@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Pharmacy Management System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🏥 Pharmacy System</div>
+        <div class="nav-menu">
+            <span id="userInfo" class="user-info"></span>
+            <button onclick="handleLogout()" class="btn btn-secondary">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h3>Navigation</h3>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('overview')" class="active">Dashboard</a></li>
+                <li id="navPrescriptions" style="display:none;"><a href="#" onclick="showSection('prescriptions')">Prescriptions</a></li>
+                <li id="navMedicines"><a href="#" onclick="showSection('medicines')">Medicines</a></li>
+                <li id="navInvoices" style="display:none;"><a href="#" onclick="showSection('invoices')">My Orders</a></li>
+                <li id="navPatients" style="display:none;"><a href="#" onclick="showSection('patients')">Patients</a></li>
+                <li id="navSuppliers" style="display:none;"><a href="#" onclick="showSection('suppliers')">Suppliers</a></li>
+                <li id="navPayments" style="display:none;"><a href="#" onclick="showSection('payments')">Payments</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview" class="content-section active">
+                <h2>Dashboard Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Medicines</h3>
+                        <p id="statMedicines" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Patients</h3>
+                        <p id="statPatients" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Invoices</h3>
+                        <p id="statInvoices" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Revenue</h3>
+                        <p id="statRevenue" class="stat-value">$0</p>
+                    </div>
+                </div>
+                <div class="welcome-message">
+                    <h3>Welcome to Pharmacy Management System</h3>
+                    <p>Use the navigation menu to access different features.</p>
+                </div>
+            </section>
+
+            <!-- Medicines Section -->
+            <section id="medicines" class="content-section">
+                <div class="section-header">
+                    <h2>Medicines</h2>
+                    <button id="btnAddMedicine" onclick="showAddMedicineForm()" class="btn btn-primary" style="display:none;">Add Medicine</button>
+                </div>
+                
+                <div id="addMedicineForm" class="form-container" style="display:none;">
+                    <h3>Add New Medicine</h3>
+                    <form onsubmit="handleAddMedicine(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Medicine Name</label>
+                                <input type="text" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Brand Name</label>
+                                <input type="text" name="brand" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Dosage</label>
+                                <input type="text" name="dosage" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <input type="text" name="category" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Manufacture Date</label>
+                                <input type="date" name="manufacture_date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="date" name="expiry_date" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Batch Number</label>
+                                <input type="text" name="batch_no" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Quantity</label>
+                                <input type="number" name="quantity" min="0" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Price ($)</label>
+                                <input type="number" name="price" step="0.01" min="0" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea name="description" rows="3"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Add Medicine</button>
+                            <button type="button" onclick="hideAddMedicineForm()" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="medicinesList" class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Brand</th>
+                                <th>Dosage</th>
+                                <th>Category</th>
+                                <th>Stock</th>
+                                <th>Price</th>
+                                <th>Expiry</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="medicinesTableBody">
+                            <tr><td colspan="9">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Invoices Section -->
+            <section id="invoices" class="content-section">
+                <div class="section-header">
+                    <h2>My Orders</h2>
+                </div>
+
+                <div id="invoicesList" class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Invoice ID</th>
+                                <th>Date</th>
+                                <th>Patient</th>
+                                <th>Total Amount</th>
+                                <th>Quantity</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoicesTableBody">
+                            <tr><td colspan="6">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Prescriptions Section -->
+            <section id="prescriptions" class="content-section">
+                <div class="section-header">
+                    <h2>Prescriptions</h2>
+                    <button id="btnCreatePrescription" onclick="showCreatePrescriptionForm()" class="btn btn-primary" style="display:none;">Create Prescription</button>
+                </div>
+
+                <div id="createPrescriptionForm" class="form-container" style="display:none;">
+                    <h3>Create New Prescription</h3>
+                    <form onsubmit="handleCreatePrescription(event)">
+                        <div class="form-group">
+                            <label>Select Patient</label>
+                            <select name="patient_id" id="prescriptionPatientSelect" required>
+                                <option value="">Select a patient</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Medicine</label>
+                            <select name="medicine_id" id="prescriptionMedicineSelect" required>
+                                <option value="">Select a medicine</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantity</label>
+                            <input type="number" name="quantity" min="1" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Dosage Instructions</label>
+                            <input type="text" name="dosage_instructions" placeholder="e.g., Take 1 tablet twice daily" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Notes (Optional)</label>
+                            <textarea name="notes" rows="3"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Create Prescription</button>
+                            <button type="button" onclick="hideCreatePrescriptionForm()" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="prescriptionsList" class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr id="prescriptionTableHeader">
+                                <!-- Dynamic based on role -->
+                            </tr>
+                        </thead>
+                        <tbody id="prescriptionsTableBody">
+                            <tr><td colspan="8">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Patients Section -->
+            <section id="patients" class="content-section">
+                <h2>Patients</h2>
+                <div id="patientsList" class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Location</th>
+                                <th>Birth Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientsTableBody">
+                            <tr><td colspan="6">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Suppliers Section -->
+            <section id="suppliers" class="content-section">
+                <h2>Suppliers</h2>
+                <div id="suppliersList" class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Company</th>
+                                <th>Email</th>
+                                <th>Location</th>
+                            </tr>
+                        </thead>
+                        <tbody id="suppliersTableBody">
+                            <tr><td colspan="5">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Payments Section -->
+            <section id="payments" class="content-section">
+                <h2>Payments</h2>
+                <div id="paymentsList" class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Payment ID</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Mode</th>
+                                <th>Status</th>
+                                <th>Invoice ID</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentsTableBody">
+                            <tr><td colspan="6">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
